@@ -1,13 +1,29 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    public static void main(String[] args) throws IOException {
+        // Entry point — expects args: k, trainFilePath, testFilePath
+        int k = Integer.parseInt(args[0]);
+        String trainFilePath = args[1];
+        String testFilePath = args[2];
+        // Load and parse training and test datasets
+        List<String[]> trainRows = DataLoader.load(trainFilePath);
+        List<String[]> testRows = DataLoader.load(testFilePath);
+        List<double[]> trainFeatures = DataLoader.extractFeatures(trainRows);
+        List<String> trainLabels = DataLoader.extractLabels(trainRows);
+        List<double[]> testFeatures = DataLoader.extractFeatures(testRows);
+        List<String> testLabels = DataLoader.extractLabels(testRows);
+        // Train the model and predict on the test set
+        KNearestNeighbours model = new KNearestNeighbours(k, trainFeatures, trainLabels);
+        List<String> predictedLabels = new ArrayList<>();
+        for (double[] testVector : testFeatures) {
+            predictedLabels.add(model.predict(testVector));
+        }
+        // Print accuracy and start interactive mode
+        double accuracy = EvaluationMetrics.measureAccuracy(testLabels, predictedLabels);
+        System.out.println("Accuracy: " + accuracy);
+        UI.run(model, testFeatures.get(0).length);
+    }
 }

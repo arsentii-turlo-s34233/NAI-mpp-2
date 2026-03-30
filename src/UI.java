@@ -3,7 +3,7 @@ import java.util.Scanner;
 public class UI {
     // Reads comma-separated feature values and prints the predicted class;
     // type "exit" to quit
-    public static void run(KNearestNeighbours model, int featureCount) {
+    public static void run(Perceptron model, int featureCount) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Write into one line " + featureCount + " comma-separated values of double type (e.g. 3.14, 1.23...)");
         System.out.println("To finish program just type 'exit'");

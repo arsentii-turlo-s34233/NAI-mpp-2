@@ -4,11 +4,11 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        // Entry point — expects args: k, trainFilePath, testFilePath
-        int k = Integer.parseInt(args[0]);
-        String trainFilePath = args[1];
-        String testFilePath = args[2];
-        // Load and parse training and test datasets
+        double learningRate = Double.parseDouble(args[0]);
+        int epochs = Integer.parseInt(args[1]);
+        String trainFilePath = args[2];
+        String testFilePath = args[3];
+        // Load and parse datasets
         List<String[]> trainRows = DataLoader.load(trainFilePath);
         List<String[]> testRows = DataLoader.load(testFilePath);
         List<double[]> trainFeatures = DataLoader.extractFeatures(trainRows);
@@ -16,7 +16,8 @@ public class Main {
         List<double[]> testFeatures = DataLoader.extractFeatures(testRows);
         List<String> testLabels = DataLoader.extractLabels(testRows);
         // Train the model and predict on the test set
-        KNearestNeighbours model = new KNearestNeighbours(k, trainFeatures, trainLabels);
+        Perceptron model = new Perceptron(learningRate, epochs);
+        model.train(trainFeatures, trainLabels);
         List<String> predictedLabels = new ArrayList<>();
         for (double[] testVector : testFeatures) {
             predictedLabels.add(model.predict(testVector));

@@ -2,6 +2,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 public class Perceptron {
+    // net = (sum of input_i * weights_i) - threshold
+    // if net >= 0:
+    //            y_pred = 1
+    //        else:
+    //            y_pred = 0
+
+    // error = y - y_pred
+
+    // nowy_weight = old_weight + learningrate * error * input
+    // nowy_threshold  = stary_threshold + learningrate * error
     public double[] weights;
     public double bias;
     double learningRate;

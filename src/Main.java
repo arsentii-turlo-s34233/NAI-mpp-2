@@ -8,7 +8,7 @@ public class Main {
         int epochs = Integer.parseInt(args[1]);
         String trainFilePath = args[2];
         String testFilePath = args[3];
-        // Load and parse datasets
+        // Load and parse training and test datasets
         List<String[]> trainRows = DataLoader.load(trainFilePath);
         List<String[]> testRows = DataLoader.load(testFilePath);
         List<double[]> trainFeatures = DataLoader.extractFeatures(trainRows);
